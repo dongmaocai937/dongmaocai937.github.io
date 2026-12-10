@@ -1,0 +1,26 @@
+name: sync-site
+
+on:
+  push:
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: pull files from source repo
+        run: |
+          mkdir -p photos
+          curl -fsSL https://raw.githubusercontent.com/dongmaocai937/christmas-tree/main/index.html -o index.html
+          for f in 01 02 03; do curl -fsSL https://raw.githubusercontent.com/dongmaocai937/christmas-tree/main/photos/$f.svg -o photos/$f.svg; done
+          curl -fsSL https://raw.githubusercontent.com/dongmaocai937/christmas-tree/main/README.md -o README.md || true
+          touch .nojekyll
+          ls -l index.html photos
+      - name: commit
+        run: |
+          git config user.name "dongmaocai937"
+          git config user.email "dongmaocai937@users.noreply.github.com"
+          git add -A
+          git commit -m "sync site content" || echo "no changes"
+          git push
