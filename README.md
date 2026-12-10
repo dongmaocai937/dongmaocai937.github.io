@@ -1,3 +1,32 @@
-# dongmaocai937.github.io
+# 3D 手势粒子圣诞树
 
-Christmas particle tree (deployed from christmas-tree repo).
+深色背景 + 6500 颗发光粒子组成的圣诞树，金色暖白为主、少量红色点缀，带辉光。
+用 MediaPipe 做手势识别：握拳聚拢成树、张掌散出照片、捏合缩放照片、双手比心成爱心。
+
+在线预览：https://dongmaocai937.github.io/christmas-tree/
+
+## 手势
+
+| 手势 | 效果 |
+| --- | --- |
+| 握拳 | 粒子聚拢成树 |
+| 张掌 | 粒子散开，照片浮现 |
+| 拇指+食指捏合 | 放大照片 |
+| 双手比心 | 粒子排成爱心 |
+| 无手势时手划过 | 搅动粒子 |
+
+没摄像头时可点「仅用鼠标」或键盘 `1` `2` `3` 手动切形态。
+
+## 换照片 / 换祝福语
+
+打开 `index.html`，最上面的 `CONFIG`：
+
+```js
+photos: [
+  { src: 'photos/01.svg', caption: '初雪落下的傍晚' }
+]
+```
+
+把照片放进 `photos/`，改文件名即可；`title` / `subtitle` 是顶部文案。
+
+更详细的说明见 [说明.md](./说明.md)。
